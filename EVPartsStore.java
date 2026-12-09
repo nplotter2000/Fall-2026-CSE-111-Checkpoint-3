@@ -179,7 +179,7 @@ public class EVPartsStore {
         System.out.print("Enter Part ID to update: ");
         int partId = scanner.nextInt();
         scanner.nextLine();
-        
+        // After asking for part id, show the part's current name and price.
         String selectSql = "SELECT part_name, unit_price FROM Part WHERE part_id = ?";
         
         try (PreparedStatement pstmt = conn.prepareStatement(selectSql)) {
@@ -218,6 +218,7 @@ public class EVPartsStore {
     }
 
     private static void addSupplier(Connection conn, Scanner scanner) {
+        // Ask for user to input new supplier ID, name, and contact info (email)
         System.out.print("Enter Supplier ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -225,7 +226,7 @@ public class EVPartsStore {
         String name = scanner.nextLine();
         System.out.print("Enter Contact Info: ");
         String contact = scanner.nextLine();
-
+        // Inserts the inputted data using PreparedStatement to protect from SQL injections.
         String sql = "INSERT INTO Supplier (supplier_id, supplier_name, contact_info) VALUES (?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
@@ -239,6 +240,7 @@ public class EVPartsStore {
     }
 
     private static void updateSupplier(Connection conn, Scanner scanner) {
+        // Asks for user input of Supplier ID
         System.out.print("Enter Supplier ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -255,6 +257,7 @@ public class EVPartsStore {
                     System.out.printf("%-5s | %-30s | %-25s\n",  "ID", "Supplier Name", "Contact Info");
                     System.out.println("-".repeat(70));
                     System.out.printf("%-5d | %-30s | %-25s\n", id, supplierName, currentContact);
+                    //Asks for user input on new contact information
                     System.out.print("\nEnter new contact information: ");
                     String newContact = scanner.nextLine();
                     String updateSql = "UPDATE Supplier SET contact_info = ? WHERE supplier_id = ?";
@@ -279,10 +282,11 @@ public class EVPartsStore {
     }
 
     private static void removeSupplier(Connection conn, Scanner scanner) {
+        // User inputs supplier id to be deleted
         System.out.print("Enter Supplier ID to remove: ");
         int id = scanner.nextInt();
         scanner.nextLine();
-
+        // SQL deletes the supplier with the id that was inputted.
         String sql = "DELETE FROM Supplier WHERE supplier_id = ?";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
@@ -345,6 +349,7 @@ public class EVPartsStore {
 
 
     private static void addPart(Connection conn, Scanner scanner) {
+        //User inputs the ID, name, category, unit price, stock quantity, and reorder threshold of new part
         System.out.print("Enter Part ID: ");
         int id = scanner.nextInt();
         scanner.nextLine();
@@ -366,6 +371,7 @@ public class EVPartsStore {
         int reorder = scanner.nextInt();
         scanner.nextLine();
 
+        // Insert the new part with sql and using prepared statement to protect from sql injection.
         String sql = "INSERT INTO Part (part_id, part_name, category, unit_price, stock_qty, reorder_threshold) VALUES (?, ?, ?, ?, ?, ?)";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
                 pstmt.setInt(1, id);
@@ -382,10 +388,11 @@ public class EVPartsStore {
     }
 
     private static void removePart(Connection conn, Scanner scanner) {
+        // Ask user to input part ID
         System.out.print("Enter Part ID to remove: ");
         int id = scanner.nextInt();
         scanner.nextLine();
-
+        // Delete the part with the part id the user inputted.
         String sql = "DELETE FROM Part WHERE part_id = ?";
         try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
@@ -400,3 +407,5 @@ public class EVPartsStore {
         }
     }
 }
+
+
